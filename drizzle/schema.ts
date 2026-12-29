@@ -27,4 +27,22 @@ export const users = mysqlTable("users", {
 export type User = typeof users.$inferSelect;
 export type InsertUser = typeof users.$inferInsert;
 
-// TODO: Add your tables here
+/** Appointment requests submitted from the public booking form. */
+export const appointments = mysqlTable("appointments", {
+  id: int("id").autoincrement().primaryKey(),
+  /** Human-friendly booking reference shown to the patient, e.g. CB-8K2P4Q */
+  reference: varchar("reference", { length: 20 }).notNull().unique(),
+  patientName: varchar("patientName", { length: 160 }).notNull(),
+  phone: varchar("phone", { length: 32 }).notNull(),
+  email: varchar("email", { length: 320 }),
+  department: varchar("department", { length: 120 }).notNull(),
+  doctor: varchar("doctor", { length: 160 }),
+  preferredDate: varchar("preferredDate", { length: 20 }).notNull(),
+  timeSlot: varchar("timeSlot", { length: 40 }).notNull(),
+  reason: text("reason"),
+  status: mysqlEnum("status", ["pending", "confirmed", "cancelled"]).default("pending").notNull(),
+  createdAt: timestamp("createdAt").defaultNow().notNull(),
+});
+
+export type Appointment = typeof appointments.$inferSelect;
+export type InsertAppointment = typeof appointments.$inferInsert;
